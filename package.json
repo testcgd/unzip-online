@@ -1,0 +1,19 @@
+{
+  "name": "http-range-zip-reader",
+  "version": "1.0.0",
+  "description": "Read ZIP file headers and download files partially using HTTP Range requests",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/example.js",
+    "test": "node src/test.js"
+  },
+  "keywords": [
+    "zip",
+    "http-range",
+    "partial-download",
+    "streaming"
+  ],
+  "author": "",
+  "license": "MIT"
+}
