@@ -6,7 +6,11 @@
   "type": "module",
   "scripts": {
     "start": "node src/example.js",
-    "test": "node src/test.js"
+    "test": "node test/index.js",
+    "test:http": "node test/httpRangeReader.test.js",
+    "test:zip": "node test/zipReader.test.js",
+    "example": "node src/example.js",
+    "example:local": "node src/localTest.js"
   },
   "keywords": [
     "zip",

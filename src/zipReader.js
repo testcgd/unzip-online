@@ -12,7 +12,7 @@ const inflateRaw = promisify(zlib.inflateRaw);
 // ZIP 文件格式常量
 const EOCD_SIGNATURE = 0x06054b50;
 const CENTRAL_DIR_SIGNATURE = 0x02014b50;
-const LOCAL_FILE_SIGNATURE = 0x504b0304;
+const LOCAL_FILE_SIGNATURE = 0x04034b50;
 
 export class ZipReader {
   constructor(url) {
@@ -130,7 +130,7 @@ export class ZipReader {
    * 读取本地文件头
    */
   async readLocalFileHeader(offset) {
-    const headerData = await this.httpReader.readRange(offset, offset + 30);
+    const headerData = await this.httpReader.readRange(offset, offset + 29);
 
     if (headerData.readUInt32LE(0) !== LOCAL_FILE_SIGNATURE) {
       throw new Error('无效的本地文件头签名');
